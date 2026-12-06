@@ -1,0 +1,14 @@
+**/.esphome/
+**/.venv/
+**/__pycache__/
+**/build/
+**/secrets.yaml
+*.bin
+*.pem
+*.key
+*.crt
+*.kicad_prl
+*.lck
+*-backups/
+**/cnc/*.zip
+home-assistant/config/

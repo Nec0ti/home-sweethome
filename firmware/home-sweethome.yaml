@@ -1,0 +1,52 @@
+substitutions:
+  device_name: !secret hsh_device_name
+
+esphome:
+  name: ${device_name}
+  friendly_name: Home Sweet Home
+
+esp8266:
+  board: esp01_1m
+  early_pin_init: false
+
+logger:
+  baud_rate: 0
+
+api:
+  encryption:
+    key: !secret hsh_api_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ap:
+    ssid: "${device_name}-kurulum"
+    password: !secret hsh_setup_password
+  reboot_timeout: 0s
+
+captive_portal:
+
+switch:
+  - platform: gpio
+    id: role
+    name: Röle
+    pin: GPIO3
+    restore_mode: ALWAYS_OFF
+
+binary_sensor:
+  - platform: gpio
+    id: duvar_anahtari
+    internal: true
+    pin:
+      number: GPIO1
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on_off: 50ms
+    trigger_on_initial_state: false
+    on_state:
+      then:
+        - switch.toggle: role
