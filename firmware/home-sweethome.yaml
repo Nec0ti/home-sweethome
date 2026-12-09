@@ -34,6 +34,12 @@ button:
     name: ESP'yi Yeniden Başlat
 
 switch:
+  - platform: template
+    id: duvar_anahtari_kontrolu
+    name: Duvar Anahtarı Etkin
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+
   - platform: gpio
     id: role
     name: Röle
@@ -53,4 +59,8 @@ binary_sensor:
     trigger_on_initial_state: false
     on_state:
       then:
-        - switch.toggle: role
+        - if:
+            condition:
+              switch.is_on: duvar_anahtari_kontrolu
+            then:
+              - switch.toggle: role

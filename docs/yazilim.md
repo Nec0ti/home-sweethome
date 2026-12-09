@@ -60,6 +60,8 @@ Aynı `secrets.yaml` ile `build.py` komutunu tekrar çalıştır. Ardından Wind
 
 `.local` çözümlenmezse cihazın IP’sini kullan. OTA sırasında cihaz kısa süre yeniden başlar ve röle kapalı döner. [ESPHome OTA kılavuzu](https://esphome.io/components/ota/esphome/)
 
+Yeni sürümlerde Home Assistant'taki **Duvar Anahtarı Etkin** anahtarı duvar girişini açıp kapatır. Açıkken fiziksel anahtar ve Home Assistant röleyi kontrol eder. Kapalıyken fiziksel anahtarın durumu yok sayılır ve Home Assistant anahtarı kullanılabilir. Seçim ESP üzerinde saklanır. Sürüm geçmişi GitHub Releases ve `firmware/releases/` altındaki notlarda tutulur.
+
 ## Bir şey çalışmazsa
 
 | Belirti | İlk kontrol |
