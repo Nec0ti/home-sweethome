@@ -25,9 +25,13 @@ wifi:
   ap:
     ssid: "${device_name}-kurulum"
     password: !secret hsh_setup_password
-  reboot_timeout: 0s
+  reboot_timeout: 3min
 
 captive_portal:
+
+button:
+  - platform: restart
+    name: ESP'yi Yeniden Başlat
 
 switch:
   - platform: gpio
