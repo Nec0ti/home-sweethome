@@ -33,6 +33,41 @@ button:
   - platform: restart
     name: ESP'yi Yeniden Başlat
 
+  - platform: template
+    name: Duvar Anahtarını Süreli Devre Dışı Bırak
+    icon: mdi:timer-off-outline
+    on_press:
+      then:
+        - lambda: id(duvar_anahtari_gecici_kapali) = true;
+        - script.execute: duvar_anahtarini_sureli_devre_disi_birak
+
+number:
+  - platform: template
+    id: duvar_anahtari_kapali_sure_dakika
+    name: Duvar Anahtarı Kapalı Kalma Süresi
+    icon: mdi:timer-outline
+    unit_of_measurement: min
+    min_value: 1
+    max_value: 60
+    step: 1
+    initial_value: 5
+    restore_value: true
+    optimistic: true
+
+globals:
+  - id: duvar_anahtari_gecici_kapali
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+script:
+  - id: duvar_anahtarini_sureli_devre_disi_birak
+    mode: restart
+    then:
+      - delay: !lambda |-
+          return static_cast<uint32_t>(id(duvar_anahtari_kapali_sure_dakika).state * 60000.0f);
+      - lambda: id(duvar_anahtari_gecici_kapali) = false;
+
 switch:
   - platform: template
     id: duvar_anahtari_kontrolu
@@ -47,6 +82,11 @@ switch:
     restore_mode: ALWAYS_OFF
 
 binary_sensor:
+  - platform: template
+    name: Duvar Anahtarı Geçici Olarak Devre Dışı
+    icon: mdi:timer-sand
+    lambda: return id(duvar_anahtari_gecici_kapali);
+
   - platform: gpio
     id: duvar_anahtari
     internal: true
@@ -61,6 +101,8 @@ binary_sensor:
       then:
         - if:
             condition:
-              switch.is_on: duvar_anahtari_kontrolu
+              and:
+                - switch.is_on: duvar_anahtari_kontrolu
+                - lambda: return !id(duvar_anahtari_gecici_kapali);
             then:
               - switch.toggle: role

@@ -2,11 +2,11 @@
 
 **Revizyon 1** · ESP‑01, ESPHome ve Home Assistant ile Wi‑Fi kontrollü röle.
 
-Röleyi telefondan veya fiziksel anahtardan kontrol et. Home Assistant'taki **Duvar Anahtarı Etkin** anahtarı açıkken ikisi de röleyi kontrol eder. Kapalıyken fiziksel anahtar devre dışıdır, telefon kontrolü çalışır. Güç geldiğinde röle kapalı başlar. İlk kurulum USB–UART üzerinden yapılır, sonraki firmware güncellemeleri şifreli OTA ile gönderilir.
+Röleyi telefondan veya fiziksel anahtardan kontrol et. Home Assistant'taki **Duvar Anahtarı Etkin** anahtarı açıkken ikisi de röleyi kontrol eder. İstersen dakika değerini seçip **Duvar Anahtarını Süreli Devre Dışı Bırak** düğmesine bas; süre bitince önceki anahtar ayarı geçerli kalır. Telefon kontrolü bu sırada çalışmayı sürdürür. Güç geldiğinde röle kapalı başlar. İlk kurulum USB–UART üzerinden yapılır, sonraki firmware güncellemeleri şifreli OTA ile gönderilir.
 
 ## Firmware sürümleri
 
-En güncel sürüm **1.1.0**. [GitHub sürüm notları ve etiketler](https://github.com/Nec0ti/home-sweethome/releases) firmware değişikliklerini kronolojik gösterir. Önceki 1.0.0 ve 1.0.1 firmware kaynakları da geriye dönük etiketlenmiştir.
+En güncel sürüm **1.2.0**. [GitHub sürüm notları ve etiketler](https://github.com/Nec0ti/home-sweethome/releases) firmware değişikliklerini kronolojik gösterir. Önceki 1.0.0, 1.0.1 ve 1.1.0 firmware kaynakları da geriye dönük etiketlenmiştir.
 
 Firmware derlemesi cihaza özel API, OTA ve kurulum Wi-Fi anahtarları içerir. Güvenlik için kişisel `.bin` dosyalarını depoya veya sürüm eklerine yükleme. Her cihaz kendi `firmware/secrets.yaml` dosyasıyla derlenir.
 

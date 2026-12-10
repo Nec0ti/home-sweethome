@@ -60,7 +60,11 @@ Aynı `secrets.yaml` ile `build.py` komutunu tekrar çalıştır. Ardından Wind
 
 `.local` çözümlenmezse cihazın IP’sini kullan. OTA sırasında cihaz kısa süre yeniden başlar ve röle kapalı döner. [ESPHome OTA kılavuzu](https://esphome.io/components/ota/esphome/)
 
-Yeni sürümlerde Home Assistant'taki **Duvar Anahtarı Etkin** anahtarı duvar girişini açıp kapatır. Açıkken fiziksel anahtar ve Home Assistant röleyi kontrol eder. Kapalıyken fiziksel anahtarın durumu yok sayılır ve Home Assistant anahtarı kullanılabilir. Seçim ESP üzerinde saklanır. Sürüm geçmişi GitHub Releases ve `firmware/releases/` altındaki notlarda tutulur.
+Home Assistant'taki **Duvar Anahtarı Etkin** anahtarı fiziksel duvar girişini kalıcı olarak açıp kapatır. Açıkken fiziksel anahtar ve Home Assistant röleyi kontrol eder. Kapalıyken fiziksel anahtarın durumu yok sayılır ve Home Assistant anahtarı kullanılabilir. Seçim ESP üzerinde saklanır.
+
+Duvar anahtarını yalnızca belirli bir süre devre dışı bırakmak için **Duvar Anahtarı Kapalı Kalma Süresi** değerini 1–60 dakika arasında ayarla (varsayılan 5 dakika) ve **Duvar Anahtarını Süreli Devre Dışı Bırak** düğmesine bas. Süre bitince fiziksel giriş tekrar etkinleşir; önceden kapalı olan **Duvar Anahtarı Etkin** ayarı kapalı kalır. Zamanlayıcı sürerken düğmeye yeniden basmak sayacı seçili süreden başlatır. Durumu **Duvar Anahtarı Geçici Olarak Devre Dışı** sensöründen görebilirsin. Bu sayaç cihazın içinde çalışır ve Wi-Fi kesilse de devam eder. Cihaz yeniden başlatılırsa geçici devre dışı bırakma iptal olur.
+
+Sürüm geçmişi GitHub Releases ve `firmware/releases/` altındaki notlarda tutulur.
 
 ## Bir şey çalışmazsa
 
